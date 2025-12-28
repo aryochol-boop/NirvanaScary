@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Novel</title>
+
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+<style>
+body {
+  margin: 0;
+  font-family: system-ui;
+  background: #0f172a;
+  color: white;
+}
+header {
+  padding: 16px;
+  background: #020617;
+  text-align: center;
+}
+.card {
+  background: #020617;
+  margin: 12px;
+  padding: 14px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.reader {
+  padding: 16px;
+}
+.hidden { display: none; }
+</style>
+</head>
+
+<body>
+
+<header>
+  <h2>📖 Nivana Scary</h2>
+</header>
+
+<div id="list"></div>
+
+<div id="reader" class="reader hidden">
+  <button onclick="back()">⬅ Kembali</button>
+  <h3 id="title"></h3>
+  <div id="content"></div>
+</div>
+
+<script>
+Telegram.WebApp.expand();
+
+const BLOG_URL =
+"https://valdemarfm.blogspot.com/feeds/posts/default/-/Scary?alt=json";
+
+fetch(BLOG_URL)
+.then(res => res.json())
+.then(data => {
+  const posts = data.feed.entry || [];
+  const list = document.getElementById("list");
+
+  posts.reverse().forEach(p => {
+    const div = document.createElement("div");
+    div.className = "card";
+    div.innerText = p.title.$t;
+    div.onclick = () => openPost(p);
+    list.appendChild(div);
+  });
+});
+
+function openPost(post){
+  document.getElementById("list").classList.add("hidden");
+  document.getElementById("reader").classList.remove("hidden");
+  document.getElementById("title").innerText = post.title.$t;
+  document.getElementById("content").innerHTML = post.content.$t;
+}
+
+function back(){
+  document.getElementById("reader").classList.add("hidden");
+  document.getElementById("list").classList.remove("hidden");
+}
+</script>
+
+</body>
+</html>
